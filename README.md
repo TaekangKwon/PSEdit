@@ -61,7 +61,7 @@ So PSEdit fixes the **structure first** (conclusion → decisions → background
 ### What is kept
 
 - No facts, numbers or names that are not in the original. No changes to negation, conditions, tense, certainty or units. Code blocks and table data stay as they are.
-- For design documents and specs, a project's own templates win: PSEdit keeps their structure and only moves the conclusion to the top and checks the style. For every other document (manuals, technical guides, reports, minutes, general documents), PSEdit's template and format come first, and HTML documents draw diagrams as SVG rather than Mermaid. The project's terminology rules still apply.
+- For design documents and specs, a project's own templates win: PSEdit keeps their structure and only moves the conclusion to the top and checks the style. For every other document (manuals, technical guides, reviews, research, reports, minutes, general documents), PSEdit's template and format come first, and HTML documents draw diagrams as SVG rather than Mermaid. The project's terminology rules still apply.
 
 ## Requirements
 
