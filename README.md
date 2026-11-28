@@ -48,12 +48,14 @@ So PSEdit fixes the **structure first** (conclusion → decisions → background
 
 | Request | Result |
 | --- | --- |
-| Write a new document | Design, review (decision request), research, user manual, work report or meeting minutes, in a Korean or Japanese template that puts the conclusion first |
+| Write a new document | Design (decision), spec (requirements, screen, table or API definitions), technical guide, review (decision request), research, user manual, report (work or incident) or meeting minutes, in a Korean or Japanese template that puts the conclusion first. Notices, emails and other general documents get no template: the message goes in the first paragraph |
 | Polish existing text | Moves the conclusion of a document or pasted text to the top and cuts hedging, empty preambles, translated-sounding phrases and repetition. Reports what it changed |
+| Read it as a person would | Every document ends with a read-through from the reader's side. Places where the flow breaks, one thing is called by two names, or the tone switches between polite and plain are fixed; a pattern-based rewrite that sounds odd in context is undone |
 | Make another version | A short or detailed version, or a Korean or Japanese version, of the same document. The conclusion stays the same across versions |
 | Set the length | Words in your request ("짧게", "詳しく", …) pick `short`, `normal` or `detailed`. For a saved document, the level is recorded in its frontmatter |
 | Ban a phrase | Say "don't use this phrase" once; the rule is saved to `~/.claude/psedit/taste.md` and applied from then on |
-| Technical specs and tech-stack explanations | A stack diagram, a role-per-technology table and an integration flow are added without being asked. If the format — Markdown (Mermaid) or HTML (SVG) — is not settled, you are asked first, with a recommendation |
+| Technical guides for engineers | Explains a built system to engineers in the order they ask: what it is, how it moves, what it is built with, how to reuse it elsewhere. Standard technical terms are kept. Deep-dive volumes on core technologies are proposed first and written once you approve |
+| Tech-stack explanations | A stack diagram, a role-per-technology table and an integration flow are added without being asked. If the format — Markdown (Mermaid) or HTML (SVG) — is not settled, you are asked first, with a recommendation |
 | User manuals with screen steps | Each screen is shown as an image with numbered markers and a matching short list of actions. If a screen cannot be captured, a look-alike mock image is made and labelled as such. HTML manuals with four or more chapters get a fixed table of contents on the left and a title banner |
 
 ### What is kept
@@ -88,7 +90,7 @@ A link (instead of a copy) means `git pull` updates the skill for every project.
 
 ### 2. (Optional) Add the writing rules to your global `CLAUDE.md`
 
-[`install/CLAUDE.snippet.md`](install/CLAUDE.snippet.md) holds short writing rules (conclusion first, recommend one option, collect decisions in one place, no closing summary). Appended to `~/.claude/CLAUDE.md`, they apply to **every** answer Claude gives you, not only to documents, and they tell Claude to use PSEdit for the six document types. The rules are written in Korean with Japanese terms. Back up your `CLAUDE.md` first. Step-by-step commands are in the [manual](manual/psedit-manual.ko.md#1-설치).
+[`install/CLAUDE.snippet.md`](install/CLAUDE.snippet.md) holds short writing rules (conclusion first, recommend one option, collect decisions in one place, no closing summary). Appended to `~/.claude/CLAUDE.md`, they apply to **every** answer Claude gives you, not only to documents, and they tell Claude to use PSEdit for documents such as designs, specs, reports, manuals and technical guides. The rules are written in Korean with Japanese terms. Back up your `CLAUDE.md` first. Step-by-step commands are in the [manual](manual/psedit-manual.ko.md#1-설치).
 
 ### 3. (Optional) Register the hook
 
@@ -147,8 +149,8 @@ If the original has no conclusion, PSEdit does not invent one. It offers two or 
 ```text
 skills/psedit/
   SKILL.md                 the skill: modes, invariants, procedures
-  templates/{ko,ja}/       design, review, research, manual, report, minutes
-  references/              structure checklist, style pattern dictionaries, tech-stack diagram rules, manual screenshot rules, sources
+  templates/{ko,ja}/       design, spec, tech-guide, review, research, manual, report, minutes
+  references/              structure checklist, style pattern dictionaries, tech-stack diagram rules, technical guide rules, manual screenshot rules, sources
   hooks/                   optional UserPromptSubmit hook
 install/CLAUDE.snippet.md  optional global writing rules
 manual/                    user manual (Korean, Japanese)
