@@ -51,7 +51,7 @@ So PSEdit fixes the **structure first** (conclusion → decisions → background
 | Write a new document | Design (decision), spec (requirements, screen, table or API definitions), technical guide, review (decision request), research, user manual, report (work or incident) or meeting minutes, in a Korean or Japanese template that puts the conclusion first. Notices, emails and other general documents get no template: the message goes in the first paragraph |
 | Polish existing text | Moves the conclusion of a document or pasted text to the top and cuts hedging, empty preambles, translated-sounding phrases and repetition. Reports what it changed |
 | Read it as a person would | Every document ends with a read-through from the reader's side. Places where the flow breaks, one thing is called by two names, or the tone switches between polite and plain are fixed; a pattern-based rewrite that sounds odd in context is undone |
-| Make another version | A short or detailed version, or a Korean or Japanese version, of the same document. The conclusion stays the same across versions |
+| Make another version | A short or detailed version, or a Korean or Japanese version, of the same document. The conclusion stays the same across versions. Language versions are not translated from each other; each is written from the same material (facts, a term table, an outline) |
 | Set the length | Words in your request ("짧게", "詳しく", …) pick `short`, `normal` or `detailed`. For a saved document, the level is recorded in its frontmatter |
 | Ban a phrase | Say "don't use this phrase" once; the rule is saved to `~/.claude/psedit/taste.md` and applied from then on |
 | Technical guides for engineers | Explains a built system to engineers in the order they ask: what it is, how it moves, what it is built with, how to reuse it elsewhere. Standard technical terms are kept. Deep-dive volumes on core technologies are proposed first and written once you approve |
@@ -62,6 +62,7 @@ So PSEdit fixes the **structure first** (conclusion → decisions → background
 
 - No facts, numbers or names that are not in the original. No changes to negation, conditions, tense, certainty or units. Code blocks and table data stay as they are.
 - For design documents and specs, a project's own templates win: PSEdit keeps their structure and only moves the conclusion to the top and checks the style. For every other document (manuals, technical guides, reviews, research, reports, minutes, general documents), PSEdit's template and format come first, and HTML documents draw diagrams as SVG rather than Mermaid. The project's terminology rules still apply.
+- Before writing, the official terms are looked up in the project's glossary, the spec's terminology appendix and the on-screen text, and one concept keeps one name throughout. On-screen text is quoted only as verified.
 
 ## Requirements
 
